@@ -7,11 +7,11 @@ terraform {
 }
 
 resource "random_pet" "name" {
-  length = 5
+  length = var.cantidad_palabras
 }
 
 resource "local_file" "mensaje" {
-  filename = "${path.module}/saludo-${random_pet.name.id}.txt"
+  filename = "${path.module}/${local.prefijo_archivo}-${random_pet.name.id}.txt"
   content  = "Hola desde Terraform, soy ${random_pet.name.id}"
 }
 
